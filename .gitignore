@@ -1,0 +1,15 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# No build artifacts expected (pure HTML/CSS skill), but just in case:
+node_modules/
+dist/
+build/

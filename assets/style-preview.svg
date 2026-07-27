@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" font-family="'Source Serif 4', Georgia, serif">
+  <rect width="800" height="360" fill="#ffffff"/>
+  <!-- Running header -->
+  <text x="40" y="32" font-family="'IBM Plex Sans', sans-serif" font-size="10" letter-spacing="1.2" fill="#6b7079">NATURE PROTOCOLS-STYLE REPORT · INTERNAL</text>
+  <text x="760" y="32" text-anchor="end" font-family="'IBM Plex Sans', sans-serif" font-size="10" letter-spacing="1.2" fill="#6b7079">PRINT ↗</text>
+  <line x1="40" y1="44" x2="760" y2="44" stroke="#e6e8ec" stroke-width="1"/>
+
+  <!-- Doctype -->
+  <text x="40" y="80" font-family="'IBM Plex Sans', sans-serif" font-size="11" letter-spacing="1.8" fill="#7a2418" font-weight="500">DEEP LITERATURE REVIEW</text>
+  <!-- Title -->
+  <text x="40" y="112" font-size="22" font-weight="600" fill="#15171a">A standalone HTML report that reads like a methods paper</text>
+  <text x="40" y="138" font-size="14" font-style="italic" fill="#3d4148">Typographically refined, structurally rigorous, free of decorative clutter.</text>
+  <!-- Meta grid -->
+  <line x1="40" y1="156" x2="760" y2="156" stroke="#e6e8ec"/>
+  <g font-family="'IBM Plex Sans', sans-serif">
+    <text x="40"  y="172" font-size="8"  letter-spacing="0.8" fill="#6b7079">REPORT ID</text>
+    <text x="40"  y="186" font-size="11" font-weight="500" fill="#15171a">MAD-001</text>
+    <text x="180" y="172" font-size="8"  letter-spacing="0.8" fill="#6b7079">VERSION</text>
+    <text x="180" y="186" font-size="11" font-weight="500" fill="#15171a">v1.0</text>
+    <text x="320" y="172" font-size="8"  letter-spacing="0.8" fill="#6b7079">DATE</text>
+    <text x="320" y="186" font-size="11" font-weight="500" fill="#15171a">2026-07-27</text>
+    <text x="460" y="172" font-size="8"  letter-spacing="0.8" fill="#6b7079">SYSTEM</text>
+    <text x="460" y="186" font-size="11" font-weight="500" fill="#15171a">Reporter panel</text>
+    <text x="620" y="172" font-size="8"  letter-spacing="0.8" fill="#6b7079">READOUT</text>
+    <text x="620" y="186" font-size="11" font-weight="500" fill="#15171a">FACS / Lum</text>
+  </g>
+  <line x1="40" y1="200" x2="760" y2="200" stroke="#15171a" stroke-width="1.5"/>
+
+  <!-- Abstract box -->
+  <rect x="40" y="216" width="720" height="56" fill="#f7f6f3"/>
+  <rect x="40" y="216" width="2"  height="56" fill="#7a2418"/>
+  <text x="56" y="232" font-family="'IBM Plex Sans', sans-serif" font-size="9" letter-spacing="1.4" fill="#7a2418" font-weight="600">ABSTRACT</text>
+  <text x="56" y="252" font-size="12" fill="#3d4148">Single .html file · no JS build · no external CSS · Google Fonts only · print-perfect PDF.</text>
+
+  <!-- Section header -->
+  <text x="40" y="296" font-family="'IBM Plex Sans', sans-serif" font-size="12" font-weight="500" fill="#7a2418">1</text>
+  <text x="60" y="296" font-size="16" font-weight="600" fill="#15171a">Background and Rationale</text>
+  <line x1="40" y1="304" x2="760" y2="304" stroke="#15171a"/>
+
+  <!-- Pathway row -->
+  <rect x="40" y="316" width="720" height="36" fill="#f7f6f3" stroke="#c9ccd1"/>
+  <g font-family="'IBM Plex Sans', sans-serif" font-size="10" fill="#3d4148">
+    <rect x="52"  y="326" width="50" height="16" fill="#fff" stroke="#c9ccd1"/>
+    <text x="77"  y="338" text-anchor="middle">gene</text>
+    <text x="112" y="338" fill="#6b7079">→</text>
+    <rect x="124" y="326" width="56" height="16" fill="#fff" stroke="#c9ccd1"/>
+    <text x="152" y="338" text-anchor="middle">pathway</text>
+    <text x="190" y="338" fill="#6b7079">→</text>
+    <rect x="202" y="326" width="46" height="16" fill="#fbf2f0" stroke="#e0b4ab"/>
+    <text x="225" y="338" text-anchor="middle" fill="#7a2418" font-weight="600">reporter</text>
+  </g>
+</svg>
