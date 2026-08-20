@@ -115,6 +115,10 @@ Refer to SKILL.md for the full design system.
   table.interp th,table.interp td{text-align:left}
   table.interp td.center{text-align:center;vertical-align:middle}
 
+  /* Reference links: accent-colored, hairline underline — for linked citations & PMID/DOI reference tables */
+  table.bk a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--rule-thin);padding-bottom:1px;white-space:nowrap}
+  table.bk a:hover{color:var(--ink);border-bottom-color:var(--accent)}
+
   /* Pill tags */
   .pill{display:inline-block;font-family:"IBM Plex Sans",sans-serif;font-size:10px;font-weight:600;
     letter-spacing:.04em;padding:2px 8px;border-radius:2px;vertical-align:middle}
@@ -261,7 +265,7 @@ Refer to SKILL.md for the full design system.
     <h2 class="sec"><span class="n">1</span><span>{{Background and Rationale}}</span></h2>
     <hr class="sec-rule">
 
-    <p>{{Body prose. Use <strong> for key nouns, <em> for terms. Cite gene names in <span class="mono">.}}</p>
+    <p>{{Body prose. Use <strong>key nouns</strong> and <em>terms</em>. Cite gene names in <span class="mono">GENE</span>.}}</p>
 
     <!-- Example: pathway diagram (delete if not needed) -->
     <div class="pathway">
@@ -321,6 +325,30 @@ Refer to SKILL.md for the full design system.
 
     <h3 class="sub"><span class="n">2.1</span>{{Sub-section title}}</h3>
     <p>{{prose}}</p>
+  </section>
+
+  <!-- ===== SECTION 3+ — references with clickable links (optional; use when the report cites sources) ===== -->
+  <section>
+    <h2 class="sec"><span class="n">3</span><span>References</span></h2>
+    <hr class="sec-rule">
+    <p>{{Prose with linked in-text citations — one anchor per reference number; ranges are expanded into individual links: [<a href="https://pubmed.ncbi.nlm.nih.gov/20159315/" target="_blank" rel="noopener">1</a>] and [<a href="https://pubmed.ncbi.nlm.nih.gov/21881205/" target="_blank" rel="noopener">2</a>],[<a href="https://pubmed.ncbi.nlm.nih.gov/21852578/" target="_blank" rel="noopener">3</a>]. Letter-suffixed numbers (e.g. 15a/15b) link the same way.}}</p>
+
+    <div class="table-wrap">
+      <div class="caption"><span class="tag">Table N.</span>References (click a PMID to open the record)<span class="note">{{Note: link every PMID to its PubMed record; verify each in-text citation number against this map before delivery.}}</span></div>
+      <table class="bk">
+        <thead>
+          <tr>
+            <th style="width:6%">#</th>
+            <th>Citation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="lbl">1</td><td>{{Author}} {{Title}}. {{Journal}}. {{Year}};{{Vol}}:{{Pages}}. <a href="https://pubmed.ncbi.nlm.nih.gov/20159315/" target="_blank" rel="noopener">PMID: 20159315 ↗</a></td></tr>
+          <tr><td class="lbl">2</td><td>{{Author}} {{Title}}. {{Journal}}. {{Year}};{{Vol}}:{{Pages}}. <a href="https://pubmed.ncbi.nlm.nih.gov/21881205/" target="_blank" rel="noopener">PMID: 21881205 ↗</a></td></tr>
+          <tr><td class="lbl">3</td><td>{{Author}} {{Title}}. {{Journal}}. {{Year}};{{Vol}}:{{Pages}}. <a href="https://pubmed.ncbi.nlm.nih.gov/21852578/" target="_blank" rel="noopener">PMID: 21852578 ↗</a></td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <!-- ===== FOOTER ===== -->

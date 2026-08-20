@@ -5,7 +5,7 @@
 
 > Produce standalone HTML experimental-protocol reports that read like a **Nature Protocols / methods paper**: typographically refined, structurally rigorous, free of decorative clutter.
 
-A [skill](https://docs.anthropic.com/en/docs/agents-and-tools/agent-skills) for AI coding assistants (ZCode, Claude Code, Copilot CLI, Gemini CLI). When the assistant is asked to "write a methods-style report," "produce a Nature-Protocols-style HTML," or "document an experimental protocol," this skill produces a publication-quality standalone HTML file with no JavaScript build step and no external CSS dependencies beyond Google Fonts.
+A [skill](https://docs.anthropic.com/en/docs/agents-and-tools/agent-skills) for AI coding assistants (ZCode, Claude Code, Copilot CLI, Gemini CLI). When the assistant is asked to "write a methods-style report," "produce a Nature-Protocols-style HTML," "document an experimental protocol," or to write a literature review / research summary that cites PubMed/DOI sources with clickable references, this skill produces a publication-quality standalone HTML file with no JavaScript build step and no external CSS dependencies beyond Google Fonts.
 
 **Live demo:** [`examples/demo_report.html`](examples/demo_report.html) — a real 8-section deep literature review on monogenic autoimmune disease researchers and the reporter assays they use. Open it in any browser, or `Cmd/Ctrl+P` to export a print-perfect PDF.
 
@@ -52,6 +52,17 @@ The template (`assets/template.html`) ships with every class pre-defined. **Do n
 - **Workflow timelines** — horizontal N-column table, each cell = week label (accent) + step title + monospace detail
 - **Callouts** — `keypoint` box with accent left border
 - **Gated lists** — `ol.gated` with G1/G2/G3 badges
+- **Reference lists** — numbered `bk` table with clickable PMID/DOI links; in-text citations `[n]` are anchors to the same records (see [Reference linking](#reference-linking-citations--pmiddoi))
+
+## Reference linking (citations & PMID/DOI)
+
+For literature reviews and research summaries that cite sources, both the **in-text citation numbers** and the **reference table** become clickable links straight to the source record (PubMed / DOI):
+
+- In-text: one anchor per number — `[2,3]` → `[<a>2</a>],[<a>3</a>]`; ranges `[2–5]` are expanded into individual links; letter suffixes (`15a`/`15b`) work too.
+- Reference table: each entry ends with `PMID: 12345678 ↗` (or a DOI link), always `target="_blank" rel="noopener"`.
+- Delivery verification: build a citation→PMID map (verify via NCBI E-utilities if unsure), check every anchor against it, and confirm no unlinked `[n]` remains after stripping anchors.
+
+The full rules live in `SKILL.md` → *Reference Linking*; `assets/template.html` ships a ready-made References section example.
 
 ## Color palette (CSS variables)
 
@@ -118,7 +129,8 @@ You should see `nature-protocols-report` in the list.
 3. **Replace the abstract.**
 4. **Add/remove numbered `<section>` blocks as needed.** Number them consistently; sub-sections use `1.1 / 1.2`.
 5. **For figures, reuse the pre-styled components:** `pathway`, `m2x2`, `matrix`, `venn-wrap`, `bk` tables, `tl` timeline, `keypoint`, `ol.gated`.
-6. **Keep the CSS unchanged** unless the user explicitly asks for a different font/color. The only safe customization is changing `--accent` (e.g., `#1f5f5a` teal for ecology, `#1a3a5c` navy for genomics).
+6. **For reports that cite sources, follow the Reference Linking pattern** — the template includes a ready-made References section example (linked in-text citations + linked `bk` reference table).
+7. **Keep the CSS unchanged** unless the user explicitly asks for a different font/color. The only safe customization is changing `--accent` (e.g., `#1f5f5a` teal for ecology, `#1a3a5c` navy for genomics).
 
 ### Quality checklist before delivering
 
@@ -129,7 +141,9 @@ You should see `nature-protocols-report` in the list.
 - [ ] Print button present; `@media print` block intact
 - [ ] All `<section>` numbered consistently; sub-sections use `1.1 / 1.2`
 - [ ] Gene names and equations wrapped in `<span class="mono">`
-- [ ] Bilingual: if requested, two files with matching structure
+- [ ] References: every in-text citation `[n]` is an anchor to its PMID record; ranges expanded to individual links; no unlinked `[n]` remains after stripping anchors
+- [ ] References: every reference-table entry carries a clickable PMID/DOI link with `target="_blank" rel="noopener"`; citation→PMID map verified against the anchors
+- [ ] Bilingual: if requested, two files with matching structure and descriptive, topic-based filenames (e.g., `<topic>_EN.html` / `<topic>_ZH.html` — not `report_en.html` / `report_zh.html`)
 
 ## Common variations
 
@@ -139,7 +153,7 @@ You should see `nature-protocols-report` in the list.
 | **Different accent color** | Change only `--accent` (e.g., `#1f5f5a` teal, `#1a3a5c` navy) — keep all other variables |
 | **Long report (>10 sections)** | Keep going — the structure scales. Consider adding a mini-TOC after the abstract if navigation matters |
 | **Pure print target** | Remove the print button, set `@media print` rules as default |
-| **Bilingual (中文 + English)** | Produce two parallel files: `report_zh.html` and `report_en.html`. Content structure identical, only language differs. Footer marks the language |
+| **Bilingual (中文 + English)** | Produce two parallel files named after the report topic with a language tag: `<topic>_EN.html` / `<topic>_ZH.html` (e.g., `抗体细胞因子读出_池化编辑筛选_ZH.html`). Content structure identical, only language differs. Footer marks the language |
 
 ## Demo
 
@@ -152,6 +166,19 @@ The [`examples/demo_report.html`](examples/demo_report.html) is a real report �
 - 4 `keypoint` callouts for design principles
 - A 4-stage gated timeline (`ol.gated`) for historical evolution
 - Print-optimized layout (try `Cmd/Ctrl+P`)
+
+## Changelog
+
+### v1.1 (2026-08-13)
+
+- **Reference linking system** — literature reviews / research summaries citing PubMed/DOI sources are now a first-class use case: every in-text citation `[n]` and every reference-table entry becomes a clickable link to its PubMed/DOI record (one anchor per number, ranges expanded, `target="_blank" rel="noopener"`), with a delivery verification protocol (citation→PMID map, no unlinked `[n]` after stripping anchors).
+- **Template update** — `assets/template.html` ships link styling (`table.bk a`) and a ready-made References section example.
+- **Bilingual naming convention** — parallel files are named after the report topic (`<topic>_EN.html` / `<topic>_ZH.html`) instead of generic `report_en.html` / `report_zh.html`.
+- Quality checklist extended with reference-linking items.
+
+### v1.0 (2026-07-28)
+
+- Initial release: 8-section methods-paper skeleton, pre-built components (pathway diagrams, matrices, booktabs tables, timelines, callouts, gated lists), full CSS system, live demo report.
 
 ## Files
 

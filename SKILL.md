@@ -1,7 +1,7 @@
 ***
 
 name: nature-protocols-report
-description: Create academic-style HTML experimental protocol reports in the visual style of Nature Protocols / methods papers — clean white background, serif body type, booktabs tables, restrained single-accent color palette, no decorative emojis/gradients/rounded dashboard cards. Use when the user asks to write up, document, or present an experimental protocol, screen design, method, or research design as a polished standalone HTML document suitable for both screen reading and print/PDF export. Also use when the user asks for a "Nature Protocols style", "academic", "scholarly", or "professional lab" report, or references this skill after prior use.
+description: Create academic-style HTML experimental protocol reports in the visual style of Nature Protocols / methods papers — clean white background, serif body type, booktabs tables, restrained single-accent color palette, no decorative emojis/gradients/rounded dashboard cards. Use when the user asks to write up, document, or present an experimental protocol, screen design, method, or research design as a polished standalone HTML document suitable for both screen reading and print/PDF export. Also use when the user asks for a "Nature Protocols style", "academic", "scholarly", or "professional lab" report, or for literature reviews / research summaries that cite PubMed/DOI sources and need clickable references, or references this skill after prior use.
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 # Nature Protocols-Style Report
@@ -55,6 +55,8 @@ Section content patterns that recur in protocol reports:
 
 * **Workflow timelines** — horizontal N-column table, each cell = week label (accent) + step title + monospace detail
 
+* **Reference lists** — numbered `bk` table with clickable PMID/DOI links; in-text citations `[n]` are anchors to the same records (see Reference Linking below)
+
 ## Color Palette (CSS variables)
 
 ```css
@@ -105,7 +107,12 @@ For Chinese: Source Serif 4 falls back gracefully to `Songti SC`; no special han
 
 ## Bilingual Output
 
-When the user needs both Chinese and English (common for lab reports), produce **two parallel files**: `report_zh.html` and `report_en.html`. Content structure identical, only language differs. Footer marks the language.
+When the user needs both Chinese and English (common for lab reports), produce **two parallel files** named so the main content is obvious from the filename alone — never generic names like `report_en.html` / `report_zh.html`. Derive the name from the report topic (2–6 keywords), then append the language tag:
+
+* English: `<topic>_EN.html`, e.g. `antibody_cytokine_readout_pooled_editing_screen_EN.html`
+* Chinese: `<topic>_ZH.html`, e.g. `抗体细胞因子读出_池化编辑筛选_ZH.html` (Chinese characters in filenames are fine on modern OSes)
+
+Content structure identical, only language differs. Footer marks the language.
 
 ## Print / PDF Export
 
@@ -122,6 +129,53 @@ Always include a print button + `@media print` block:
 
 The print button is `<button class="print-btn" onclick="window.print()">`. Users Ctrl/Cmd+P → save as PDF.
 
+## Reference Linking (citations & PMID/DOI)
+
+Use whenever the report cites sources (literature reviews, research summaries, protocols referencing methods papers). Both the **in-text citation numbers** and the **reference table** become clickable links straight to the source record. Applied and validated in the CANDLE/PRAAS v2/v3 reports (e.g. `variant_interpretation_report_EN.html`).
+
+### In-text citations
+
+Wrap each citation number in its own anchor — one link per reference, `target="_blank" rel="noopener"`:
+
+```html
+...was first delineated in 2010 [<a href="https://pubmed.ncbi.nlm.nih.gov/20159315/" target="_blank" rel="noopener">1</a>],
+and identified in Japanese syndromes [<a href="https://pubmed.ncbi.nlm.nih.gov/21881205/" target="_blank" rel="noopener">2</a>],
+[<a href="https://pubmed.ncbi.nlm.nih.gov/21852578/" target="_blank" rel="noopener">3</a>].
+```
+
+Rules:
+
+* **One anchor per number.** `[2,3]` → `[<a>2</a>],[<a>3</a>]` (comma between anchors).
+* **Expand ranges into individual links.** `[2–5]` → `[<a>2</a>],[<a>3</a>],[<a>4</a>],[<a>5</a>]` so every number jumps to its own record.
+* **Letter suffixes work.** `15a` / `15b` link the same way (e.g. split publications sharing one number).
+* **Ambiguous bare numbers must be disambiguated** — a bare `[15]` when refs are `15a/15b` should be rewritten to `[15a],[15b]` before linking.
+* Links appear in all in-text positions: prose, table cells, gated-list bodies, callouts.
+* Identical pattern works for DOI links: `https://doi.org/<DOI>`.
+
+### Reference table
+
+Each entry ends with a linked PMID (or DOI); add an ↗ after the ID:
+
+```html
+<tr><td class="lbl">1</td><td>Author A, et al. Title. Journal. Year;Vol:Pages.
+<a href="https://pubmed.ncbi.nlm.nih.gov/20159315/" target="_blank" rel="noopener">PMID: 20159315 ↗</a></td></tr>
+```
+
+Caption notes should state that PMIDs are clickable, e.g. "References (click a PMID to open the record)".
+
+### CSS (already in `assets/template.html` — do not remove)
+
+```css
+table.bk a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--rule-thin);padding-bottom:1px;white-space:nowrap}
+table.bk a:hover{color:var(--ink);border-bottom-color:var(--accent)}
+```
+
+### Verification before delivery
+
+* Build a citation→PMID map (verify PMIDs via NCBI E-utilities if unsure); check every in-text anchor URL against the map.
+* Strip all `<a>…</a>` spans from the body and confirm **no unlinked `[n]` patterns remain**.
+* Confirm `target="_blank" rel="noopener"` on every anchor and that no anchor text contains an emoji.
+
 ## Implementation
 
 **Always start from the template** at `assets/template.html` — it contains the full CSS (all classes pre-defined) and the structural skeleton with placeholder content. Copy it, then:
@@ -133,6 +187,8 @@ The print button is `<button class="print-btn" onclick="window.print()">`. Users
 3. Add/remove numbered `<section>` blocks as needed
 
 4. For figures, use the pre-styled components: `pathway`, `m2x2`, `matrix`, `venn-wrap`, `bk` tables, `tl` timeline, `keypoint`, `ol.gated`
+
+5. For reports that cite sources, follow the **Reference Linking** pattern below — the template includes a ready-made References section example (linked in-text citations + linked `bk` reference table)
 
 5. Keep the CSS unchanged unless the user explicitly asks for a different font/color
 
@@ -156,7 +212,11 @@ The template defines every class used in the example reports. Do not invent new 
 
 * [ ] Gene names and equations wrapped in `<span class="mono">`
 
-* [ ] Bilingual: if requested, two files with matching structure
+* [ ] Bilingual: if requested, two files with matching structure and descriptive, topic-based filenames (e.g. `<topic>_EN.html` / `<topic>_ZH.html` — not `report_en.html` / `report_zh.html`)
+
+* [ ] References: every in-text citation `[n]` is an anchor to its PMID record; ranges expanded to individual links; no unlinked `[n]` remains after stripping anchors
+
+* [ ] References: every reference-table entry carries a clickable PMID/DOI link with `target="_blank" rel="noopener"`; citation→PMID map verified against the anchors
 
 ## Common Variations
 
